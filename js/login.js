@@ -1,4 +1,4 @@
-const API = "https://axiom-backend-fix.onrender.com";
+const API = "http://localhost:4000";
 
 async function login() {
   const email = document.getElementById("email").value;

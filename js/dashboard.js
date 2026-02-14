@@ -1,6 +1,6 @@
 const token = null;
 
-fetch("https://axiom-backend-fix.onrender.com/api/me", {
+fetch("http://localhost:4000", {
   headers: { Authorization: "Bearer " + token }
 })
 .then(r => r.json())

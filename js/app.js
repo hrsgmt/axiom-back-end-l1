@@ -10,7 +10,7 @@ form.addEventListener("submit", async (e) => {
 
   try {
     const res = await fetch(
-      "https://axiom-backend-fix.onrender.com/api/auth/login",
+      "http://localhost:4000",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

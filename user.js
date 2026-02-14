@@ -1,4 +1,4 @@
-const API = "https://axiom-backend-fix.onrender.com";
+const API = "http://localhost:4000";
 
 const params = new URLSearchParams(location.search);
 const id = params.get("id");

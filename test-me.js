@@ -1,4 +1,4 @@
-fetch("https://axiom-backend-fix.onrender.com/api/me",{
+fetch("http://localhost:4000",{
   headers:{
     Authorization:"Bearer "+localStorage.getItem("token")
   }

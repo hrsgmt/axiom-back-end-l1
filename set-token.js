@@ -1,0 +1,1 @@
+localStorage.setItem("token","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjdjNTNmZDI1LTlmNTQtNDljYi04M2Y3LTU5MmY1MjhjYjE2MSIsImVtYWlsIjoiYXV0aEBheGlvbS5haSIsImlhdCI6MTc3MTA4OTc2NywiZXhwIjoxNzcxMDkwNjY3fQ.qF65KDghOY-sU7zdfFbCOb4L2dUwhke7ILVMAukM_kE"); alert("TOKEN_SET");

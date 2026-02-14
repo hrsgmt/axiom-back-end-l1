@@ -1,84 +1,34 @@
+import http from "http";
+import fs from "fs";
+import path from "path";
 
-// ================= PROFILE: GET MY =================
-app.get("/api/profile/me", async (req, reply) => {
-  try {
-    const auth = req.headers.authorization;
-    if (!auth) return reply.status(401).send({ error: "No token" });
+const port = 3000;
 
-    const token = auth.split(" ")[1];
-    const data = app.jwt.verify(token);
+const server = http.createServer((req, res) => {
+  let filePath = "." + req.url;
 
-    const profile = profiles[data.id] || {
-      name: "",
-      username: "",
-      bio: ""
-    };
+  if (filePath === "./") filePath = "./index.html";
 
-    return { profile };
-  } catch (err) {
-    return reply.status(401).send({ error: "Invalid token" });
-  }
+  const ext = path.extname(filePath);
+
+  const map = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".json": "application/json",
+  };
+
+  fs.readFile(filePath, (err, content) => {
+    if (err) {
+      res.writeHead(404);
+      res.end("Not found");
+    } else {
+      res.writeHead(200, { "Content-Type": map[ext] || "text/plain" });
+      res.end(content);
+    }
+  });
 });
 
-
-// ================= PROFILE: SAVE =================
-app.post("/api/profile/save", async (req, reply) => {
-  try {
-    const auth = req.headers.authorization;
-    if (!auth) return reply.status(401).send({ error: "No token" });
-
-    const token = auth.split(" ")[1];
-    const data = app.jwt.verify(token);
-
-    const { name, username, bio } = req.body;
-
-    profiles[data.id] = { name, username, bio };
-
-    return { saved: true, profile: profiles[data.id] };
-  } catch (err) {
-    return reply.status(401).send({ error: "Invalid token" });
-  }
+server.listen(port, () => {
+  console.log("Frontend running on http://localhost:" + port);
 });
-
-
-// ================= PROFILE: GET MY =================
-app.get("/api/profile/me", async (req, reply) => {
-  try {
-    const auth = req.headers.authorization;
-    if (!auth) return reply.status(401).send({ error: "No token" });
-
-    const token = auth.split(" ")[1];
-    const data = app.jwt.verify(token);
-
-    const profile = profiles[data.id] || {
-      name: "",
-      username: "",
-      bio: ""
-    };
-
-    return { profile };
-  } catch (err) {
-    return reply.status(401).send({ error: "Invalid token" });
-  }
-});
-
-
-// ================= PROFILE: SAVE =================
-app.post("/api/profile/save", async (req, reply) => {
-  try {
-    const auth = req.headers.authorization;
-    if (!auth) return reply.status(401).send({ error: "No token" });
-
-    const token = auth.split(" ")[1];
-    const data = app.jwt.verify(token);
-
-    const { name, username, bio } = req.body;
-
-    profiles[data.id] = { name, username, bio };
-
-    return { saved: true, profile: profiles[data.id] };
-  } catch (err) {
-    return reply.status(401).send({ error: "Invalid token" });
-  }
-});
-
